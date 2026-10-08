@@ -112,3 +112,8 @@ We learned how to:
 5. Create a GET route
 6. Run the server on a port
 7. Open the server in a browser
+
+## static import
+
+in express we can add any static html pages with the help of express 
+express support middle ware

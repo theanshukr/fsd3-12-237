@@ -1,15 +1,17 @@
-import express from 'express'
-import path from 'path'
-import { fileURLToPath } from "node:url" 
-const app = express()
+import express from "express";
+import path from "path";
+import { fileURLToPath } from "node:url";
+const app = express();
+
+const urlPath = fileURLToPath(import.meta.url);
+const rootFolder = path.dirname(urlPath);
+
+app.use(express.static(path.join(rootFolder, "pages")));
 
 
-const filename= fileURLToPath(import.meta.url);
-const __dirname = path.dirname(filename);
 
-app.use(express.static(path.join(rootFolder,"pages")));
+app.use((req, res) => {
+  res.status(404).send("<h1>Page not found</h1>");
+});
 
-app.listen(3000, () => {
-  console.log('Server is running on port 3000');
-})
-
+app.listen(4444, () => console.log("prg3 is running at 4444"));

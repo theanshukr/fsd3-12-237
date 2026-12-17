@@ -1,119 +1,43 @@
-# Express.js Setup
+# Express
 
-## 1. Create Project Folders
+Fast, unopinionated, minimalist web framework for Node.js
 
-Create two folders:
+## Steps
 
-```text
-project
-  backend
-  frontend
-```
+1. create project folder(lab5)
+2. create two folder (frontend,backend) in root(lab5)
+3. open terminal and reach to backend by
 
-## 2. Setup Backend
+   ```
+   cd ..
+   cd lab5
+   cd backend
+   ```
 
-Open the backend folder:
+4. type `npm init -y`
+5. install nodemon `npm i nodemon -d`
+6. install express `npm i express`
+7. update backend/package.json
+   - change type `type:"module"`
+   - change script
+     ```
+     script:{
+         "start": "node app.js",
+         "dev":"nodemon prg1.js"
+     }
+     ```
+8. add `lab5/backend/node_modules` to .gitignore
+9. create `prg1.js` in backend
+10. write the script below to start express server
 
-```bash
-cd backend
-```
+    ```
+    import express from "express";
+    const app = express();
 
-Initialize Node.js:
+    app.get("/", (req, res) => {
+    res.send("Hello Express");
+    });
 
-```bash
-npm init -y
-```
-
-Install Nodemon:
-
-```bash
-npm i nodemon -D
-```
-
-Install Express:
-
-```bash
-npm i express
-```
-
-## 3. Configure package.json
-
-Add:
-
-```json
-"type": "module"
-```
-
-Change the scripts:
-
-```json
-"scripts": {
-  "start": "node app.js",
-  "dev": "nodemon app.js"
-}
-```
-
-## 4. Create app.js
-
-Create an `app.js` file and write:
-
-```javascript
-import express from "express";
-
-const app = express();
-
-app.get("/", (req, res) => {
-    res.send("Hello World");
-});
-
-const PORT = 3000;
-
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
-```
-
-## 5. Run the Server
-
-For development:
-
-```bash
-npm run dev
-```
-
-For normal mode:
-
-```bash
-npm start
-```
-
-## 6. Open in Browser
-
-Open:
-
-```text
-http://localhost:3000
-```
-
-You should see:
-
-```text
-Hello World
-```
-
-## What We Learned
-
-We learned how to:
-
-1. Create a Node.js project
-2. Install Express
-3. Install Nodemon
-4. Create an Express server
-5. Create a GET route
-6. Run the server on a port
-7. Open the server in a browser
-
-## static import
-
-in express we can add any static html pages with the help of express 
-express support middle ware
+    // this line must be last line 👇
+    app.listen(4444, () => console.log("prg1 is running at 4444"));
+    ```
